@@ -489,7 +489,7 @@ function edR(){var e=document.getElementById('ed');if(!e){e=document.createEleme
 e.innerHTML='<div class="edtop"><button onclick="edX()" aria-label="Close">✕</button><span class="seg">'+['post','story'].map(function(m){return '<button class="'+(D.mode==m?'on':'')+'" style="color:#fff" onclick="D.mode=\''+m+'\';edR()">'+(m=='post'?t('newPost'):t('newStory'))+'</button>'}).join('')+'</span><button class="send" style="background:#fff;color:#111" onclick="pub()">'+t('publish')+'</button></div><div class="edmain"><div class="cv" style="aspect-ratio:'+ar+'"><div class="mb" style="background:'+(D.img?'url('+D.img+') center/cover':'linear-gradient(160deg,#8E5BD8,#3E8BE8)')+';filter:'+FLT[D.fi]+'">'+(D.vid?'<video src="'+D.vid+'" autoplay muted loop playsinline></video>':'')+'</div>'+((!D.img&&!D.vid&&!D.ov.length)?'<div class="ph">'+n('pickHint')+'</div>':'')+D.ov.map(function(o,i){var c='style="left:'+o.x+'%;top:'+o.y+'%'+(o.k=='t'?';color:'+o.c+';font-size:'+o.s+'cqw':'')+'" id="o'+i+'" onpointerdown="dg(event,'+i+')"';return o.k=='v'?'<div class="vst'+(i==D.sel?' sel':'')+'" '+c+'><i style="background:#EF4B52"></i><i style="background:#fff"></i><i style="background:#25B358"></i></div>':'<div class="ovt'+(i==D.sel?' sel':'')+'" '+c+'>'+esc(o.t)+'</div>'}).join('')+'</div></div><div class="edtools"><div class="row2"><label class="btn">🖼 '+n('gallery')+'<input class="vh" type="file" accept="image/*,video/*" onchange="pk(this)"></label><label class="btn">📷 '+n('camera')+'<input class="vh" type="file" accept="image/*,video/*" capture="environment" onchange="pk(this)"></label><button onclick="addT()">Aa</button><button onclick="addV()">R·W·G</button><button onclick="setF()">◐ '+(D.fi+1)+'/'+FLT.length+'</button></div><div class="row2">'+EMO.map(function(x){return '<button onclick="addE(\''+x+'\')">'+x+'</button>'}).join('')+'</div>'+(s&&s.k=='t'?'<div class="row2"><input class="inp" style="min-width:120px" value="'+esc(s.t)+'" oninput="oT(this.value)">'+COL.map(function(c){return '<button class="cdot" style="background:'+c+'" onclick="oC(\''+c+'\')" aria-label="Color"></button>'}).join('')+'<button onclick="oS(-1)">A−</button><button onclick="oS(1)">A+</button><button onclick="oX()">🗑</button></div>':s?'<div class="row2"><button onclick="oX()">🗑</button></div>':'')+(D.mode=='post'?'<textarea rows="2" class="inp" placeholder="'+t('caption')+'" oninput="D.cap=this.value">'+esc(D.cap)+'</textarea>':'')+'</div>'}
 function pub(){var c=(D.cap||'').trim();if(!c&&!D.img&&!D.vid&&!D.ov.length)return;var fl=FLT[D.fi],ar=D.ar||.56,bg=D.img?'url('+D.img+') center/cover':'linear-gradient(160deg,#8E5BD8,#3E8BE8)';if(D.mode=='story'){SS.unshift([ME.u,ME.c,c,D.img,D.ov,fl])}else{P.unshift({id:Date.now(),u:ME.u,bg:bg,vid:D.vid,img:D.img,ar:ar,fl:fl,ov:D.ov,t:c,r:0,w:0,g:0,cm:[]})}edX();rf();rx();rp();tab('feed')}
 function rp(){var mp=P.filter(function(p){return p.u==ME.u});document.getElementById('s-profile').innerHTML='<div class="prof">'+avH(ME.u)+'<b style="font-size:17px">'+esc(ME.u)+'</b>'+(ME.n!='You'?'<div>'+esc(ME.n)+'</div>':'')+'<div style="color:var(--mute)">'+esc(ME.bio)+(ME.city?' · '+esc(ME.city):'')+'</div><div class="stats with-biz"><div><b>'+fn(mp.length)+'</b>'+t('posts')+'</div><div><b>'+fn(Object.keys(FBK).length)+'</b>'+t('followers')+'</div><div><b>'+fn(Object.keys(FOL).length)+'</b>'+t('following')+'</div>'+
-(function(){try{bizClaimLocalPages();}catch(e){} var _bn=0; try{ if(window.bizClaimLocalPages) bizClaimLocalPages(); var _lp=window.loadPages||loadPages; var _pf=window.bizPagesForUser||bizPagesForUser; _bn=(_pf&&_pf(ME&&ME.u)||[]).length; if(!_bn&&_lp) _bn=(_lp()||[]).length; }catch(e){ try{ _bn=((window.loadPages&&window.loadPages())||[]).length; }catch(e2){} } return '<div class="pf-biz-stat" onclick="rwgProfileBizList(\''+((ME&&ME.u)||'')+'\')"><b>'+fn(_bn)+'</b>'+X('Business','کسب‌وکار')+'</div>';})()+'</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" onclick="editProfile()">'+n('editProfile')+'</button><button class="btn" onclick="openSettings()" aria-label="'+n('settings')+'">⚙ '+n('settings')+'</button></div></div><button class="tog" onclick="openSaved()"><span>★ '+t('saved')+' ('+fn(P.filter(function(p){return saved[p.id]}).length)+')</span><span>›</span></button>'+(mp.length?tiles(mp):'')}
+(function(){try{bizClaimLocalPages();}catch(e){} var _bn=0; try{ if(window.bizClaimLocalPages) bizClaimLocalPages(); var _lp=window.loadPages||loadPages; var _pf=window.bizPagesForUser||bizPagesForUser; _bn=(_pf&&_pf(ME&&ME.u)||[]).length; if(!_bn&&_lp) _bn=(_lp()||[]).length; }catch(e){ try{ _bn=((window.loadPages&&window.loadPages())||[]).length; }catch(e2){} } return '<div class="pf-biz-stat" onclick="rwgProfileBizList(\''+((ME&&ME.u)||'')+'\')"><b>'+fn(_bn)+'</b>'+X('Business','کسب‌وکار')+'</div>';})()+'</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="editProfile()">'+n('editProfile')+'</button><button class="btn" onclick="try{window.__privSkipServer=1;openSettings()}catch(e){}" aria-label="'+n('settings')+'">⚙ '+n('settings')+'</button><button class="btn" onclick="if(window.acMenu)acMenu();else openSettings()">⇄ '+X('Accounts','حساب‌ها')+'</button></div></div><button class="tog" onclick="openSaved()"><span>★ '+t('saved')+' ('+fn(P.filter(function(p){return saved[p.id]}).length)+')</span><span>›</span></button>'+(mp.length?tiles(mp):'')}
 function keepS(){var s=document.querySelector('#ov2 .scr');return s?s.scrollTop:0}
 function openSettings(){var y=keepS(),T=function(k,l){return '<button class="tog'+(ST[k]?' on':'')+'" onclick="ST.'+k+'=ST.'+k+'?0:1;openSettings()"><span>'+l+'</span><i></i></button>'},H=function(l){return '<div class="note" style="text-align:start;font-weight:800;color:var(--ink)">'+l+'</div>'};
 ovl(topB(n('settings'))+'<div class="scr">'+H(n('acc'))+'<button class="tog" onclick="editProfile()"><span>'+n('editProfile')+'</span><span>›</span></button><button class="tog" onclick="chgPw()"><span>'+n('changePw')+'</span><span>›</span></button>'+H(n('app'))+'<div class="sel-row"><span>'+X('Appearance','ظاهر')+'</span><span class="seg">'+[['light',X('Light','روز')],['dark',X('Dark','شب')],['system',X('Auto','خودکار')]].map(function(o){  var on=rwgGetTheme()===o[0];  return '<button type="button" class="'+(on?'on':'')+'" onclick="rwgSetTheme(\''+o[0]+'\')">'+o[1]+'</button>';}).join('')+'</span></div>'+'<div class="sel-row"><span>'+t('language')+'</span><select onchange="setL(this.value);openSettings()">'+Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(k==L?' selected':'')+'>'+LN[k]+'</option>'}).join('')+'</select></div><div class="sel-row"><span>'+n('fontSize')+'</span><span class="seg">'+[[13,'A−'],[15,'A'],[18,'A+']].map(function(f){return '<button class="'+(ST.fs==f[0]?'on':'')+'" onclick="ST.fs='+f[0]+';document.body.style.fontSize=ST.fs+\'px\';openSettings()">'+f[1]+'</button>'}).join('')+'</span></div><div class="sel-row"><span>'+n('chatBg')+'</span><span>'+['#FBF9FF','#FFE3E3','#DFF5E6','#DCEBFF','#FFEBD0','#EADFFF'].map(function(x){return '<button class="swc" style="background:'+x+(ST.cb==x?';border-color:#111':'')+'" onclick="ST.cb=\''+x+'\';openSettings()"></button>'}).join('')+'</span></div>'+H(n('notifs'))+T('all',n('nAll'))+T('dm',n('nDm'))+T('grp',n('nGroup'))+T('cm',n('nCm'))+T('fl',n('nFl'))+T('vt',n('nVt'))+T('q',n('nQuiet'))+'<div class="note">'+n('noteNotif')+'</div>'+H(n('privacy'))+'<button class="tog'+(tg.priv?' on':'')+'" onclick="rwgTogglePriv()"><span>'+t('priv')+'</span><i></i></button>'+(tg.priv?'<div class="note" style="text-align:start">'+X('Private is on. Turn it off to make your profile public — anyone can follow you and pending requests will be accepted.','حالت خصوصی روشن است. با خاموش کردنش پروفایل عمومی می‌شود؛ همه می‌توانند دنبالت کنند و درخواست‌های در انتظار قبول می‌شوند.')+'</div>':'')+T('pm',n('pm'))+T('pp',n('pp'))+'<div class="note">'+n('blocked')+'</div><button class="tog" onclick="logout()"><span>'+n('logout')+'</span></button><button class="tog" style="color:#EF4B52" onclick="if(confirm(n(\'delQ\')))toast(\'✓\')"><span>'+n('del')+'</span></button></div>');document.querySelector('#ov2 .scr').scrollTop=y}
@@ -3189,7 +3189,7 @@ var _os13=openSettings;openSettings=function(){_os13();var b=document.querySelec
 <script>
 (function(){
 var RSB=null,SBU=null,GATE=false;
-try{RSB=supabase.createClient('https://lstjzxxsosgvxhjthzbm.supabase.co','sb_publishable_ImWnPCq9Cy8scBdU_kPCLw_mygJWmTV',{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})}catch(e){}
+try{RSB=supabase.createClient('https://lstjzxxsosgvxhjthzbm.supabase.co','sb_publishable_ImWnPCq9Cy8scBdU_kPCLw_mygJWmTV',{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})}catch(e){console.warn('RSB',e)}
 if(!RSB)return;
 window.RSB=RSB;window.rwgSbu=function(){return SBU};
 
@@ -3503,7 +3503,9 @@ window.rwgMaybeWelcomeAfterEmail=function(){
   }, 600);
 };
 function applyUser(){if(!SBU)return;ME.u=SBU.username;ME.n=SBU.name||SBU.username;ME.sbid=SBU.id;ME.minor=!!SBU.minor;
- try{localStorage.setItem('rwg_user',JSON.stringify({u:ME.u,n:ME.n,mail:ME.mail,phone:ME.phone,minor:ME.minor,sbid:SBU.id}))}catch(e){}
+ if(SBU.bio!=null)ME.bio=SBU.bio; if(SBU.city!=null)ME.city=SBU.city; if(SBU.av)ME.av=SBU.av; if(SBU.link!=null)ME.link=SBU.link;
+ try{ if(!U[ME.u]) U[ME.u]={c:ME.c||'#8E5BD8',bio:ME.bio||''}; else { U[ME.u].bio=ME.bio||U[ME.u].bio||''; if(ME.av) U[ME.u].av=ME.av; } }catch(e){}
+ try{localStorage.setItem('rwg_user',JSON.stringify({u:ME.u,n:ME.n,mail:ME.mail,phone:ME.phone,minor:ME.minor,sbid:SBU.id,bio:ME.bio,city:ME.city,av:ME.av,link:ME.link}))}catch(e){}
  try{ rwgGrantMyVerified(); }catch(e){}}
 function gateEl(){var e=document.getElementById('agegate');if(!e){e=document.createElement('div');e.id='agegate';e.className='auth';document.querySelector('.app').appendChild(e)}return e}
 function askBirth(uid){return new Promise(function(done){
@@ -3518,27 +3520,50 @@ function askBirth(uid){return new Promise(function(done){
    var age=ageOf(st.bd);
    if(!(age>=0)||age>120){draw(X('Check the date.','تاریخ را بررسی کن.'));return}
    if(age<13){e.hidden=true;done({blocked:true});return}
+   try{ localStorage.setItem('rwg_bd_'+uid, st.bd); localStorage.setItem('rwg_bd_ok_'+uid,'1'); }catch(e){}
    var r=await RSB.from('profile_private').upsert({user_id:uid,birthdate:st.bd},{onConflict:'user_id'});
    if(r.error&&/duplicate|unique/i.test(r.error.message))r=await RSB.from('profile_private').update({birthdate:st.bd}).eq('user_id',uid);
-   if(r.error&&/duplicate|unique|policy|permission/i.test(r.error.message))r={};
-   if(r.error){draw(r.error.message);return}
-   e.hidden=true;done({age:age})};
+   /* even if server RLS fails, local save is enough so we never re-ask every launch */
+   if(r.error&&!/duplicate|unique|policy|permission|row-level|RLS/i.test(r.error.message||'')){
+     try{ console.warn('birthdate save', r.error); }catch(e){}
+   }
+   e.hidden=true;done({age:age,bd:st.bd})};
  }
  draw()})}
 async function load(session){
  if(!session){SBU=null;return}
  if(GATE)return;GATE=true;
  try{
-  var u=session.user,pr=await RSB.from('profiles').select('username,display_name,allow_tags,is_private').eq('id',u.id).maybeSingle();if(pr.error)pr=await RSB.from('profiles').select('username,display_name,allow_tags,is_private').eq('id',u.id).maybeSingle();if(pr.error)pr=await RSB.from('profiles').select('username,display_name,is_private').eq('id',u.id).maybeSingle();
+  var u=session.user,pr=await RSB.from('profiles').select('username,display_name,bio,city,avatar_url,website,allow_tags,is_private').eq('id',u.id).maybeSingle();if(pr.error)pr=await RSB.from('profiles').select('username,display_name,bio,city,avatar_url,allow_tags,is_private').eq('id',u.id).maybeSingle();if(pr.error)pr=await RSB.from('profiles').select('username,display_name,bio,city,avatar_url,is_private').eq('id',u.id).maybeSingle();if(pr.error)pr=await RSB.from('profiles').select('username,display_name,is_private').eq('id',u.id).maybeSingle();
   try{ if(pr.data && typeof pr.data.is_private==='boolean'){ tg.priv=!!pr.data.is_private; try{localStorage.setItem('rwg_priv',tg.priv?'1':'0')}catch(e){} } else { try{var _pv2=localStorage.getItem('rwg_priv'); if(_pv2==='1')tg.priv=true; else if(_pv2==='0')tg.priv=false;}catch(e){} } }catch(e){}
   var un=(pr.data&&pr.data.username)||u.user_metadata&&u.user_metadata.user_name||('user_'+u.id.slice(0,8));
-  var pp=await RSB.from('profile_private').select('birthdate').eq('user_id',u.id).maybeSingle(),age=null;
-  if(pp.data&&pp.data.birthdate)age=ageOf(pp.data.birthdate);
-  else{var g=await askBirth(u.id);
+  var pp={data:null,error:null},age=null,bd=null;
+  try{ pp=await RSB.from('profile_private').select('birthdate').eq('user_id',u.id).maybeSingle(); }catch(e){ pp={data:null,error:e}; }
+  /* table missing / RLS / network: never block login */
+  try{ if(pp&&pp.error){ console.warn('profile_private', pp.error); pp={data:null}; } }catch(e){}
+  try{ if(pp&&pp.data&&pp.data.birthdate) bd=pp.data.birthdate; }catch(e){}
+  if(!bd){ try{ bd=localStorage.getItem('rwg_bd_'+u.id)||''; }catch(e){ bd=''; }
+  if(bd){
+    age=ageOf(bd);
+    /* re-sync to server quietly if we only had local */
+    try{
+      if(!(pp&&pp.data&&pp.data.birthdate)){
+        RSB.from('profile_private').upsert({user_id:u.id,birthdate:bd},{onConflict:'user_id'}).then(function(){});
+      }
+    }catch(e){}
+  } else {
+   var g=await askBirth(u.id);
    if(!g){await RSB.auth.signOut();SBU=null;GATE=false;authR();return}
    if(g.blocked){await RSB.auth.signOut();SBU=null;GATE=false;authR();toast(X('You must be 13 or older to use RWG.','برای استفاده از RWG باید حداقل ۱۳ سال داشته باشی.'));return}
-   age=g.age}
-  SBU={id:u.id,username:un,name:(pr.data&&pr.data.display_name)||un,minor:age<18,allowTags:!(pr.data&&pr.data.allow_tags===false)};
+   age=g.age;
+   if(g.bd){ try{ localStorage.setItem('rwg_bd_'+u.id, g.bd); }catch(e){} }
+  }
+  if(age!=null && age<13){
+   await RSB.auth.signOut();SBU=null;GATE=false;authR();
+   toast(X('You must be 13 or older to use RWG.','برای استفاده از RWG باید حداقل ۱۳ سال داشته باشی.'));return;
+  }
+  SBU={id:u.id,username:un,name:(pr.data&&pr.data.display_name)||un,minor:age<18,allowTags:!(pr.data&&pr.data.allow_tags===false),
+   bio:(pr.data&&pr.data.bio)||'',city:(pr.data&&pr.data.city)||'',av:(pr.data&&pr.data.avatar_url)||null,link:(pr.data&&pr.data.website)||''};
  }finally{GATE=false}
  applyUser();
  var a=document.getElementById('auth');if(a&&!a.hidden)authDone();loadPosts()}
@@ -5452,7 +5477,7 @@ var ICN={
 var _edP=edR;edR=function(){_edP();var ed=document.getElementById('ed');if(!ed)return;
  [].forEach.call(ed.querySelectorAll('.etl .ei'),function(b){var o=b.getAttribute('onclick')||'',k=/tray=1/.test(o)?'sticker':/setF/.test(o)?'filter':/D\.bt/.test(o)?'sun':/D\.mus/.test(o)?'note':null;
   if(k&&!b.dataset.ic){b.dataset.ic=1;b.innerHTML=ICN[k]}})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -5608,7 +5633,7 @@ function stkFrom(t){t=String(t||'').trim();var m=/^\[\[stk:(\w+)(:a)?\]\]$/.exec
 stkSend=function(i){var s=STK[i],inp=document.getElementById('mi');if(!s||!inp)return;inp.value='[[stk:'+s[0]+(stkT?':a':'')+']]';stkO=0;sm()};
 var _rchS=rch;rch=function(){_rchS();[].forEach.call(document.querySelectorAll('#chat .msgs .m'),function(el){var h=stkFrom(el.textContent);if(h)el.innerHTML=h})};
 var _rdS=rd;rd=function(){_rdS();[].forEach.call(document.querySelectorAll('#s-direct .row .meta small'),function(el){if(stkFrom(el.textContent))el.textContent='🙂 '+X('Sticker','استیکر')})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 try{rd();rf()}catch(e){}
 })();
 </script>
@@ -5632,7 +5657,7 @@ window.rwgDmFind=function(q){clearTimeout(tmr);q=(q||'').trim().replace(/^@/,'')
   var list=(r.data||[]).filter(function(x){return /^[A-Za-z0-9_.]{1,20}$/.test(x.username)&&!BL[x.username]&&(!ME.minor||FOL[x.username])});
   list.forEach(function(x){if(!U[x.username])U[x.username]={c:'#8E5BD8',bio:''};U[x.username].id=x.id});
   box.innerHTML=list.length?list.map(function(x){return row(x.username)}).join(''):'<div class="note">'+X('No one found.','کسی پیدا نشد.')+'</div>'})},250)};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -5687,7 +5712,7 @@ window.rwgDmDelAll=function(){var c=CH[chatOpen];if(!c)return;
 window.__rwgDmDelAllGo=function(c){if(!c)return;
  rwgHideDm(c.m.filter(function(m){return m[5]&&safeId(m[5])}).map(function(m){return m[5]}));
  CH.splice(chatOpen,1);chatOpen=null;closeC();document.getElementById('chat').hidden=true;try{rd()}catch(e){}toast(X('Conversation deleted','گفتگو حذف شد'))};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -5804,7 +5829,7 @@ rch=function(){var c=CH[chatOpen],e=document.getElementById('chat');if(!c||!e)re
  +'<div class="chatin dmcomp"><button class="dmic stkb" onclick="stkToggle()" aria-label="Stickers">'+ICO.smile+'</button><input id="mi" autocomplete="off" placeholder="'+X('Type a message…','پیام بنویس…')+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();sm()}"><button class="dmsend" onclick="sm()" aria-label="Send">'+ICO.send+'</button></div>';
  var ms=e.querySelector('.msgs');ms.scrollTop=ms.scrollHeight;try{stkR()}catch(x){}};
 var _smT=sm;sm=function(){var c=CH[chatOpen],n=c?c.m.length:0;_smT();var c2=CH[chatOpen];if(c2&&c2.m.length>n){var m=c2.m[c2.m.length-1];if(!m[8]){m[8]=new Date().toISOString();try{rch();rd()}catch(e){}}}};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 try{rn();rd()}catch(e){}
 })();
 </script>
@@ -5851,7 +5876,7 @@ I.camoff=P2+'<path d="M3 3l18 18"/><path d="M7.5 6H13a3 3 0 0 1 3 3v3.5M16 15v0a
 I.flip=P2+'<path d="M4 8a8 8 0 0 1 14-3l2 2"/><path d="M20 3v4h-4"/><path d="M20 16a8 8 0 0 1-14 3l-2-2"/><path d="M4 21v-4h4"/></svg>';
 I.sparkle=P2+'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
 var _edS=edR;edR=function(){_edS();var ed=document.getElementById('ed');if(ed)ed.classList.toggle('ed-story',typeof D!=='undefined'&&!!D&&D.mode==='story')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -5878,7 +5903,7 @@ var P2='<svg class="ic" viewBox="0 0 24 24">',I=window.RWG_ICO||(window.RWG_ICO=
 I.rec=P2+'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>';
 I.stop=P2+'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';
 I.chat=P2+'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>';
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -5949,7 +5974,7 @@ pa=function(i){var f=i.files&&i.files[0];gth();if(!f){editProfile();return}
     var old=ME.av;ME.av=url;if(old&&String(old).indexOf(PFX)===0)RSB.storage.from('post-media').remove([decodeURIComponent(old.slice(PFX.length))]);
     toast(X('Profile photo saved','عکس پروفایل ذخیره شد'));editProfile();try{rf();rp()}catch(e){}})})
  }).catch(function(e){toast(X('Could not save the photo: ','عکس ذخیره نشد: ')+(e.message||e));editProfile()})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 try{rp()}catch(e){}
 })();
 </script>
@@ -6002,7 +6027,7 @@ function crop(file){
   ap()};
  im.src=url}
 pa=function(i){var f=i.files&&i.files[0];gth();if(!f){editProfile();return}crop(f)};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <style>
@@ -6027,7 +6052,7 @@ var _rc=rc;rc=function(){_rc();var p=gp(cur);if(!p)return;[].forEach.call(docume
 var _sh=window.sHdr;window.sHdr=function(i,u){if(_sh)_sh(i,u);var nm=document.querySelector('#story .who b');if(nm&&u!==ME.u&&!document.querySelector('#story .who .fchip'))nm.insertAdjacentHTML('afterend',chip(u))};
 /* chat header */
 var _rch=rch;rch=function(){_rch();var c=CH[chatOpen],b=document.querySelector('#chat .dmtt b');if(c&&b&&!document.querySelector('#chat .dmtt .fchip'))b.insertAdjacentHTML('afterend',chip(c.n))};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <script>
@@ -6202,7 +6227,7 @@ window.rwgBeautyDraw=function(g,v,c,P){
 var _f=window.rlFilterSheet;
 window.rlFilterSheet=function(){_f();var l=document.querySelector('#sheet .clist');if(!l)return;
  l.insertAdjacentHTML('afterbegin','<div style="margin:2px 4px 12px"><b>✨ '+X('Beauty (smooth skin)','زیبایی (پوست نرم)')+'</b><input type="range" min="0" max="100" step="5" value="'+Math.round((window.__rwgBt||0)*100)+'" style="width:100%;margin-top:8px" oninput="rlBeauty(this.value/100)"><div class="note" style="text-align:start">'+X('Only the face is softened. Eyes and lips stay sharp. Needs a phone that can run it smoothly.','فقط صورت نرم می‌شود. چشم و لب تیز می‌مانند. به گوشی‌ای نیاز دارد که روان اجرایش کند.')+'</div></div>')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 <script>
@@ -6279,7 +6304,7 @@ var _f=window.rlFilterSheet;
 window.rlFilterSheet=function(){_f();var l=document.querySelector('#sheet .clist');if(!l||l.querySelector('.arrow'))return;
  var cur=window.__rwgAr||'';
  l.insertAdjacentHTML('afterbegin','<div class="arrow" style="margin:2px 4px 12px"><b>🎭 '+X('Face effects','افکت صورت')+'</b><div style="display:flex;gap:8px;overflow-x:auto;padding:8px 2px">'+EF.map(function(e){return '<button class="arb" data-id="'+e[0]+'" onclick="rlArPick(\''+e[0]+'\')" style="flex:none;width:64px;padding:8px 0;border-radius:14px;background:#F6F4FC;text-align:center;font-size:11px;font-weight:700;outline:'+(cur===e[0]?'3px solid #8E5BD8':'none')+'"><div style="font-size:26px;line-height:1.2">'+e[1]+'</div>'+e[2]+'</button>'}).join('')+'</div></div>')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v177';
+var v=document.getElementById('rwgver');if(v)v.textContent='v184';
 })();
 </script>
 
@@ -7465,7 +7490,7 @@ window.ysMenu = function(){ window.crHub({biz:false}); };
 
 try{
   var v=document.getElementById('rwgver');
-  if(v) v.textContent='v177';
+  if(v) v.textContent='v184';
 }catch(e){}
 })();
 </script>
@@ -7594,7 +7619,7 @@ window.rwgHydrateTmp = function(){
   }
 })();
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 <style>
@@ -7973,7 +7998,7 @@ window.ysMenu = function(){ window.rwgHomeLive(); };
 try{ rebuildHomeTop(); }catch(e){}
 try{
   var v=document.getElementById('rwgver');
-  if(v) v.textContent='v177';
+  if(v) v.textContent='v184';
 }catch(e){}
 })();
 </script>
@@ -9065,7 +9090,7 @@ function wrapEdPost(){
 }
 wrapEdPost();setTimeout(wrapEdPost,800);
 
-try{var v=document.getElementById('rwgver');if(v)v.textContent='v177'}catch(e){}
+try{var v=document.getElementById('rwgver');if(v)v.textContent='v184'}catch(e){}
 })();
 </script>
 
@@ -9285,7 +9310,7 @@ if(typeof _del49==='function'){
   saveTmp(all);
 })();
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -9683,7 +9708,7 @@ if(typeof _rlClose==='function'){
   };
 }
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -9772,7 +9797,7 @@ document.addEventListener('click', function(ev){
   }
 }, true);
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -9835,7 +9860,7 @@ window.rlPanel = function(){
   }catch(e){}
   return r;
 };
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -10000,7 +10025,7 @@ window.RWG_FACE_FILTERS = [
   {id:'vivid', name:'Vivid', css:'saturate(1.35) contrast(1.08)'}
 ];
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -10191,7 +10216,7 @@ if(typeof _vote2==='function'){
   };
 }
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -10278,7 +10303,7 @@ if(_lp && !_lp.__dedupe){
 }
 
 setTimeout(function(){ try{ rwgDedupeP(); fixProfileStat(); rwgEnsureWelcomeDm(); rwgFixFeedPlaces(); }catch(e){} }, 1500);
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -10604,6 +10629,13 @@ window.rwgBizCloudRestore=async function(){
       if(d.pages && d.pages.length){
         d.pages.forEach(function(p){
           if(!p||!p.id||byId[p.id]) return;
+          try{
+            if(row.owner_id){ p.owner_id=row.owner_id; p.sbid=row.owner_id; }
+            if((!p.u||p.u==='me'||p.u==='__me'||p.u==='cloud') && ME && ME.u){
+              var sessUid=null; try{ sessUid=window.SBU&&SBU.id; }catch(e){}
+              if(sessUid && row.owner_id && String(row.owner_id)===String(sessUid)) p.u=ME.u;
+            }
+          }catch(e){}
           byId[p.id]=1; local.push(p); added++;
         });
         return;
@@ -11092,13 +11124,18 @@ function bizPagesForUser(u){
   u=(typeof bizNormU==='function'?bizNormU(u||(ME&&ME.u)||''):String(u||(ME&&ME.u)||'').toLowerCase());
   var all=loadPages();
   if(!u) return all;
+  var myId='';
+  try{ myId=String((ME&&(ME.sbid||ME.id))||(window.SBU&&SBU.id)||''); }catch(e){}
   var mine=all.filter(function(p){
     if(!p) return false;
     var ou=typeof bizNormU==='function'?bizNormU(p.u):String(p.u||'').toLowerCase();
     if(!ou || ou==='me' || ou==='__me') return true;
-    return ou===u;
+    if(ou===u) return true;
+    try{
+      if(myId && (String(p.sbid||'')===myId || String(p.owner_id||'')===myId || String(p.owner||'')===myId)) return true;
+    }catch(e){}
+    return false;
   });
-  /* if own profile still empty but local pages exist, claim everything unsigned */
   if(!mine.length && all.length && ME && ME.u && bizNormU(ME.u)===u){
     try{
       all.forEach(function(p){ if(p && (!p.u || p.u==='me' || p.u==='__me')) p.u=ME.u; });
@@ -12525,7 +12562,7 @@ window.rb=function(){
   e.innerHTML=live+cta+chipH+(rows||'<div class="bz-empty">'+X('No pages yet. Create your business page.','هنوز صفحه‌ای نیست. صفحه کسب‌وکارت را بساز.')+'</div>');
 };
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -12820,7 +12857,7 @@ if(_cm && !_cm.__g66){
 }
 
 setTimeout(function(){ try{ hydrateGroups(); if(typeof rd==='function') rd(); }catch(e){} }, 500);
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -13293,7 +13330,7 @@ setTimeout(polishConfirm, 0);
       return r;
     };
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(err){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(err){}
   // backup current local pages once after load
   try{
     setTimeout(function(){
@@ -13383,6 +13420,8 @@ setTimeout(polishConfirm, 0);
   var _os = window.openSettings;
   if(typeof _os === 'function'){
     window.openSettings = function(){
+      if(window.__privSkipServer){ try{ return _os.apply(this, arguments); }catch(e){ return; } }
+
       try{
         var RSB = window.RSB;
         var sbu = (window.rwgSbu && rwgSbu()) || window.SBU;
@@ -13413,7 +13452,7 @@ setTimeout(polishConfirm, 0);
   setTimeout(stripChips, 500);
   setTimeout(stripChips, 2000);
 
-  try{ var v = document.getElementById('rwgver'); if(v) v.textContent = 'v177'; }catch(e){}
+  try{ var v = document.getElementById('rwgver'); if(v) v.textContent = 'v183'; }catch(e){}
 })();
 </script>
 
@@ -13478,7 +13517,7 @@ setTimeout(polishConfirm, 0);
     };
     window.chatMenu.__v161 = 1;
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -13676,7 +13715,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -13762,12 +13801,12 @@ window.rwgTogglePw=function(id,btn){
     try{ if(typeof loadFollowRequests==='function') Promise.resolve(loadFollowRequests()).then(paintRqEntry); else paintRqEntry(); }catch(e){}
   }, 800);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 <script>
 (function(){
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
   /* force refresh requests on open */
   var _or=window.openReqs;
   if(typeof _or==='function' && !_or.__v166){
@@ -13780,7 +13819,7 @@ window.rwgTogglePw=function(id,btn){
 </script>
 <script>
 (function(){
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -13844,7 +13883,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -13920,7 +13959,7 @@ window.rwgTogglePw=function(id,btn){
     }catch(e){}
   }, 1500);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14052,7 +14091,7 @@ window.rwgTogglePw=function(id,btn){
     }
   }catch(e){}
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14121,7 +14160,7 @@ window.rwgTogglePw=function(id,btn){
     window.authDone.__terms171 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14206,7 +14245,7 @@ window.rwgTogglePw=function(id,btn){
     window.authDone.__v172 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
   try{ if(typeof rf==='function') rf(); }catch(e){}
 })();
 </script>
@@ -14286,7 +14325,7 @@ window.rwgTogglePw=function(id,btn){
   }catch(e){}
 
   try{ if(typeof rf==='function') rf(); if(typeof rx==='function') rx(); if(typeof rp==='function') rp(); }catch(e){}
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14356,7 +14395,7 @@ window.rwgTogglePw=function(id,btn){
     window.tab.__v174 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14457,7 +14496,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14487,7 +14526,7 @@ window.rwgTogglePw=function(id,btn){
       return r;
     };
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 
@@ -14553,7 +14592,347 @@ window.rwgTogglePw=function(id,btn){
   try{ if(typeof rf==='function') rf(); }catch(e){}
   try{ if(typeof rx==='function') rx(); }catch(e){}
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v177'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  /* v178 — birthdate once: local cache + server, never re-prompt every launch */
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  /* v179 — profile always refreshes; business pages restore from Supabase when Profile opens */
+  function safeRp(){
+    try{ if(typeof rp==='function') rp(); }catch(e){ console.warn('rp', e); }
+  }
+
+  var _tab = window.tab;
+  if(typeof _tab==='function'){
+    window.tab = function(k){
+      var r = _tab.apply(this, arguments);
+      if(k==='profile'){
+        safeRp();
+        try{
+          if(window.RSB && typeof rwgBizCloudRestore==='function'){
+            rwgBizCloudRestore().then(function(n){
+              try{ if(typeof bizClaimLocalPages==='function') bizClaimLocalPages(); }catch(e){}
+              safeRp();
+              if(n){ try{ console.log('[RWG] restored biz pages', n); }catch(e){} }
+            }).catch(function(){ safeRp(); });
+          }
+        }catch(e){ safeRp(); }
+      }
+      return r;
+    };
+  }
+
+  /* after login applyUser, refresh profile once */
+  var _au = window.applyUser;
+  if(typeof _au==='function' && !_au.__v179){
+    window.applyUser = function(){
+      var r = _au.apply(this, arguments);
+      try{
+        setTimeout(function(){
+          try{ if(typeof bizClaimLocalPages==='function') bizClaimLocalPages(); }catch(e){}
+          if(window.RSB && typeof rwgBizCloudRestore==='function'){
+            rwgBizCloudRestore().then(function(){ safeRp(); }).catch(function(){ safeRp(); });
+          } else safeRp();
+        }, 400);
+      }catch(e){}
+      return r;
+    };
+    window.applyUser.__v179 = 1;
+  }
+
+  /* Manual restore from profile long-press not needed — expose helper */
+  window.rwgRefreshProfile = function(){
+    safeRp();
+    if(window.RSB && typeof rwgBizCloudRestore==='function'){
+      toast(typeof X==='function'?X('Loading pages…','در حال بارگذاری صفحات…'):'Loading…');
+      rwgBizCloudRestore().then(function(n){
+        try{ if(typeof bizClaimLocalPages==='function') bizClaimLocalPages(); }catch(e){}
+        safeRp();
+        toast(n
+          ? (typeof X==='function'?X('Restored '+n+' page(s)','بازیابی '+n+' صفحه'):('Restored '+n))
+          : (typeof X==='function'?X('No pages on server for this account','صفحه‌ای روی سرور برای این حساب نبود'):'None'));
+      });
+    }
+  };
+
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  /* v180 — Settings must open instantly; clear Accounts switch on profile */
+  /* Remember a core openSettings that paints UI (best-effort) */
+  try{
+    if(!window.__rwgSettingsCore){
+      window.__rwgSettingsCore = function(){
+        try{
+          /* call through chain with force-skip so network wrappers do not block */
+          window.__privSkipServer = 1;
+          var chain = window.__rwgOpenSettingsBase;
+          if(typeof chain === 'function') chain();
+          else if(typeof openSettings === 'function'){ /* noop */ }
+        }catch(e){}
+        setTimeout(function(){ window.__privSkipServer = 0; }, 500);
+      };
+    }
+  }catch(e){}
+
+  try{
+    if(typeof window.openSettings === 'function' && !window.__rwgOpenSettingsBase){
+      window.__rwgOpenSettingsBase = window.openSettings;
+    }
+  }catch(e){}
+
+  window.openSettings = function(){
+    window.__privSkipServer = 1;
+    var opened = false;
+    function paint(){
+      if(opened) return;
+      opened = true;
+      try{
+        if(typeof window.__rwgOpenSettingsBase === 'function'){
+          window.__rwgOpenSettingsBase();
+        }
+      }catch(e){ console.warn(e); }
+      setTimeout(function(){ window.__privSkipServer = 0; }, 600);
+      /* Accounts entry inside settings */
+      setTimeout(function(){
+        try{
+          var scr = document.querySelector('#ov2 .scr');
+          if(!scr || scr.querySelector('[data-rwg-acc]')) return;
+          var html = '<button data-rwg-acc="1" class="tog" type="button" onclick="try{closeOv()}catch(e){};if(window.acMenu)acMenu()"><span>⇄ '+(typeof X==='function'?X('Accounts / switch','حساب‌ها / تعویض'):'Accounts')+'</span><span>›</span></button>';
+          var first = scr.querySelector('button.tog');
+          if(first) first.insertAdjacentHTML('beforebegin', html);
+          else scr.insertAdjacentHTML('afterbegin', html);
+        }catch(e){}
+      }, 40);
+    }
+    paint();
+    /* background sync only */
+    try{
+      var RSB = window.RSB;
+      var sbu = (window.rwgSbu && rwgSbu()) || window.SBU;
+      if(RSB && sbu && sbu.id){
+        RSB.from('profiles').select('is_private').eq('id', sbu.id).maybeSingle().then(function(r){
+          if(r && r.data && typeof r.data.is_private==='boolean' && typeof tg!=='undefined'){
+            tg.priv = !!r.data.is_private;
+            try{ localStorage.setItem('rwg_priv', tg.priv?'1':'0'); }catch(e){}
+          }
+        }).catch(function(){});
+      }
+    }catch(e){}
+  };
+
+  var _rp = window.rp;
+  if(typeof _rp==='function'){
+    window.rp = function(){
+      var r = _rp.apply(this, arguments);
+      try{
+        var prof = document.querySelector('#s-profile .prof');
+        /* avoid duplicate Accounts buttons */
+        try{
+          var accBtns = prof ? prof.querySelectorAll('button') : [];
+          var accN = 0; var firstAcc = null;
+          [].forEach.call(accBtns, function(b){
+            var t=(b.textContent||'');
+            if(/Accounts|حساب/i.test(t)){ accN++; if(!firstAcc) firstAcc=b; }
+          });
+          if(accN>1){
+            [].forEach.call(accBtns, function(b){
+              if(b!==firstAcc && /Accounts|حساب/i.test(b.textContent||'')) b.remove();
+            });
+          }
+        }catch(e){}
+
+        var b = document.querySelector('#s-profile .prof > b');
+        if(b && window.rwgSbu && typeof rwgSbu==='function' && rwgSbu()){
+          b.style.cursor = 'pointer';
+          b.setAttribute('onclick','acMenu()');
+          if((b.textContent||'').indexOf('▾')<0) b.insertAdjacentHTML('beforeend',' ▾');
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  /* v181 — one Accounts button; hydrate profile fields from Supabase */
+  window.rwgHydrateMe = async function(){
+    try{
+      if(!window.RSB) return;
+      var sbu = (window.rwgSbu && rwgSbu()) || window.SBU;
+      if(!sbu || !sbu.id) return;
+      var r = await RSB.from('profiles').select('username,display_name,bio,city,avatar_url,website,is_private').eq('id', sbu.id).maybeSingle();
+      if(!r || !r.data) return;
+      var d = r.data;
+      if(d.username) ME.u = d.username;
+      if(d.display_name) ME.n = d.display_name;
+      if(d.bio!=null) ME.bio = d.bio;
+      if(d.city!=null) ME.city = d.city;
+      if(d.avatar_url) ME.av = d.avatar_url;
+      if(d.website!=null) ME.link = d.website;
+      if(typeof d.is_private==='boolean'){ try{ tg.priv=!!d.is_private; }catch(e){} }
+      try{
+        if(!U[ME.u]) U[ME.u]={c:'#8E5BD8',bio:ME.bio||''};
+        U[ME.u].bio = ME.bio||'';
+        if(ME.av) U[ME.u].av = ME.av;
+      }catch(e){}
+      try{ if(typeof rp==='function') rp(); }catch(e){}
+    }catch(e){ console.warn('hydrate', e); }
+  };
+
+  var _tab = window.tab;
+  if(typeof _tab==='function'){
+    window.tab = function(k){
+      var r = _tab.apply(this, arguments);
+      if(k==='profile'){
+        try{ rwgHydrateMe(); }catch(e){}
+        try{ if(typeof loadFollows==='function') loadFollows(); }catch(e){}
+      }
+      return r;
+    };
+  }
+
+  try{ setTimeout(function(){ try{ rwgHydrateMe(); }catch(e){} }, 800); }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  /* v184 — match stable v177 auth; keep soft profile_private + settings open */
+  try{ window.GATE = false; }catch(e){}
+
+  /* Classic OAuth — same as working builds */
+  window.rwgOAuth = function(provider){
+    try{
+      if(!window.RSB){
+        toast(typeof X==='function'?X('Not connected','وصل نیست'):'Not connected');
+        return;
+      }
+      provider=String(provider||'').toLowerCase();
+      if(provider!=='google' && provider!=='github'){
+        toast(typeof X==='function'?X('Only Google and GitHub are available','فقط گوگل و گیت‌هاب فعال‌اند'):'OAuth');
+        return;
+      }
+      if(window.__rwgOAuthBusy && (Date.now()-window.__rwgOAuthBusy)<4000){
+        toast(typeof X==='function'?X('Sign-in already opening…','ورود در حال باز شدن است…'):'…');
+        return;
+      }
+      window.__rwgOAuthBusy=Date.now();
+      var redirectTo;
+      try{
+        var path=location.pathname||'/';
+        if(/app\.html$/i.test(path)) path=path.replace(/app\.html$/i,'');
+        if(path.slice(-1)!=='/') path+='/';
+        redirectTo=location.origin+path;
+      }catch(e){ redirectTo='https://iranibabak1987.github.io/rwg-test/'; }
+      toast(typeof X==='function'?X('Opening sign-in…','در حال باز کردن ورود…'):'Opening…');
+      RSB.auth.signInWithOAuth({
+        provider: provider,
+        options: { redirectTo: redirectTo, skipBrowserRedirect: false }
+      }).then(function(r){
+        if(r && r.error){
+          window.__rwgOAuthBusy=0;
+          toast(r.error.message||String(r.error));
+        }
+        setTimeout(function(){ window.__rwgOAuthBusy=0; }, 8000);
+      }).catch(function(err){
+        window.__rwgOAuthBusy=0;
+        toast(String(err&&err.message||err));
+      });
+    }catch(e){ toast(String(e&&e.message||e)); }
+  };
+  window.rwgGoogle=function(){ rwgOAuth('google'); };
+  window.rwgGh=function(){ rwgOAuth('github'); };
+
+  /* Password path: always use proven pwGo if emb form exists, else map authGo → Supabase */
+  window.authGo = function(kind){
+    try{
+      if(typeof window.pwGo==='function' && document.getElementById('emb')){
+        /* sync fields from AU into PW if user typed in old fields */
+        try{
+          if(AU && AU.idv) PW.u = String(AU.idv).trim().toLowerCase().replace(/^@/,'');
+          if(AU && AU.pw) PW.p = AU.pw;
+          if(AU && AU.mode) PW.mode = AU.mode==='up'?'up':'in';
+        }catch(e){}
+        return pwGo();
+      }
+      if(!window.RSB){
+        toast(typeof X==='function'?X('Not connected','وصل نیست'):'Not connected');
+        return;
+      }
+      var id=String((AU&&AU.idv)||'').trim();
+      var pw=String((AU&&AU.pw)||'');
+      var up=AU&&AU.mode==='up';
+      if(id.indexOf('@')>0){
+        if(pw.length<8){ toast(typeof a==='function'?a('badpw'):'Password'); return; }
+        RSB.auth.signInWithPassword({email:id,password:pw}).then(function(r){
+          if(r.error) toast(r.error.message); 
+        });
+        return;
+      }
+      var u=id.replace(/^@/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');
+      if(u.length<3||u.length>20){ toast(typeof a==='function'?a('badid'):'Bad id'); return; }
+      if(pw.length<8){ toast(typeof a==='function'?a('badpw'):'Password'); return; }
+      var em=u+'@users.example.com';
+      toast(typeof X==='function'?X('Signing in…','در حال ورود…'):'…');
+      var req=up
+        ? RSB.auth.signUp({email:em,password:pw,options:{data:{user_name:u}}})
+        : RSB.auth.signInWithPassword({email:em,password:pw});
+      req.then(function(r){
+        if(r.error){
+          var m=r.error.message||'';
+          if(/Invalid login/i.test(m)) toast(typeof X==='function'?X('Wrong username or password','نام کاربری یا رمز اشتباه است'):m);
+          else toast(m);
+          return;
+        }
+        if(up && r.data && !r.data.session){
+          toast(typeof X==='function'?X('Turn off Confirm email in Supabase Auth','Confirm email را خاموش کن'):'Confirm email');
+        }
+      }).catch(function(e){ toast(String(e&&e.message||e)); });
+    }catch(e){ toast(String(e&&e.message||e)); }
+  };
+
+  /* Settings: open immediately (no wait on network) */
+  try{
+    if(typeof window.openSettings==='function' && !window.__rwgSettingsCore){
+      window.__rwgSettingsCore = window.openSettings;
+    }
+    if(typeof window.__rwgSettingsCore==='function'){
+      window.openSettings = function(){
+        window.__privSkipServer = 1;
+        try{ window.__rwgSettingsCore(); }catch(e){}
+        setTimeout(function(){ window.__privSkipServer=0; }, 500);
+      };
+    }
+  }catch(e){}
+
+  /* OAuth button contrast */
+  try{
+    var st=document.getElementById('rwg-auth-v184');
+    if(!st){
+      st=document.createElement('style'); st.id='rwg-auth-v184';
+      st.textContent='.auth .soc{opacity:1!important;pointer-events:auto!important;color:#1B1B2F!important;background:#fff!important}.auth .soc-h{background:#24292f!important;color:#fff!important}.auth .send.big{opacity:1!important;pointer-events:auto!important}';
+      document.head.appendChild(st);
+    }
+  }catch(e){}
+
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v184'; }catch(e){}
 })();
 </script>
 

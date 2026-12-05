@@ -1,5 +1,5 @@
 /* RWG service worker — network-first shell, clean old caches */
-const RWG_SW_VERSION = 'v177';
+const RWG_SW_VERSION = 'v184';
 const SHELL = 'rwg-shell-' + RWG_SW_VERSION;
 
 self.addEventListener('install', function(event) {
