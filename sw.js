@@ -1,5 +1,5 @@
-/* RWG service worker v207 — network-first for HTML */
-const RWG_SW_VERSION = 'v207';
+/* RWG service worker v209 — network-first for HTML */
+const RWG_SW_VERSION = 'v209';
 const SHELL = 'rwg-shell-' + RWG_SW_VERSION;
 
 self.addEventListener('install', function(event) {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta name="rwg-build" content="v207">
+<meta name="rwg-build" content="v209">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RWG</title>
@@ -3643,8 +3643,9 @@ async function load(session){
   } else {
    var g=await askBirth(u.id);
    if(!g){
-     /* v200: do NOT signOut — user cancelled or UI interrupted; keep OAuth session */
+     /* keep OAuth session; hide login screen so age gate is visible */
      GATE=false;
+     try{ var ae=document.getElementById('auth'); if(ae) ae.hidden=true; }catch(e){}
      console.warn('[RWG] birth step incomplete — session kept');
      return;
    }
@@ -5538,9 +5539,11 @@ window.acSwitch=async function(id){
 window.acAdd=async function(){
  if(ld().length>=MAX){toast(X('Up to 5 accounts.','حداکثر ۵ حساب.'));return}
  await snap();
- try{RSB.auth.stopAutoRefresh()}catch(e){}
- try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)})}catch(e){}
- try{localStorage.removeItem('rwg_user');localStorage.setItem('rwg_bl','{}');localStorage.setItem('rwg_adding','1')}catch(e){}
+ try{ localStorage.setItem('rwg_adding','1'); }catch(e){}
+ try{ RSB.auth.stopAutoRefresh(); }catch(e){}
+ try{ await RSB.auth.signOut({scope:'local'}); }catch(e){}
+ try{ localStorage.removeItem('rwg_user'); localStorage.setItem('rwg_bl','{}'); }catch(e){}
+ /* keep rwg_accts; only leave current session */
  location.reload()};
 window.acDel=function(id){sv(ld().filter(function(x){return x.id!==id}));acMenu()};
 window.acMenu=function(){
@@ -5624,7 +5627,7 @@ function show(k){
 </script>
 <script>
 /* برچسب نسخه: برای اینکه معلوم باشد کدام فایل روی گوشی اجرا می‌شود */
-(function(){var h=document.querySelector('header b');if(h&&!document.getElementById('rwgver'))h.insertAdjacentHTML('afterend','<small id="rwgver" style="margin-inline-start:6px;font-size:10px;opacity:.55;font-weight:700">v207</small>')})();
+(function(){var h=document.querySelector('header b');if(h&&!document.getElementById('rwgver'))h.insertAdjacentHTML('afterend','<small id="rwgver" style="margin-inline-start:6px;font-size:10px;opacity:.55;font-weight:700">v209</small>')})();
 var _rfE=rf;rf=function(){_rfE();var f=document.getElementById('s-feed');if(f&&!f.querySelector('.post')&&!f.querySelector('.hmempty'))f.insertAdjacentHTML('beforeend','<div class="note hmempty" style="padding:30px 20px;line-height:1.8">'+X('Nothing here yet. Open Explore, tap a person’s name on a post and follow them to see their posts and stories here.','اینجا هنوز چیزی نیست. به Explore برو، روی نام یک نفر در پست‌ها بزن و فالوش کن تا پست‌ها و استوری‌هایش اینجا بیاید.')+'</div>')};
 try{rf()}catch(e){}
 </script>
@@ -5701,7 +5704,7 @@ var ICN={
 var _edP=edR;edR=function(){_edP();var ed=document.getElementById('ed');if(!ed)return;
  [].forEach.call(ed.querySelectorAll('.etl .ei'),function(b){var o=b.getAttribute('onclick')||'',k=/tray=1/.test(o)?'sticker':/setF/.test(o)?'filter':/D\.bt/.test(o)?'sun':/D\.mus/.test(o)?'note':null;
   if(k&&!b.dataset.ic){b.dataset.ic=1;b.innerHTML=ICN[k]}})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -5804,7 +5807,7 @@ var _edF=edR;edR=function(){_edF();var ed=document.getElementById('ed');if(!ed||
  var bg=D.img?"url('"+q(D.img)+"') center/cover":'linear-gradient(160deg,#8E5BD8,#3E8BE8,#F2C94C)',fi=D.fi||0;
  tools.insertAdjacentHTML('afterbegin','<div class="fcar">'+FL.map(function(f,i){return '<button class="fci'+(i===fi?' on':'')+'" onclick="rwgPickF('+i+')"><i style="background:'+bg+';filter:'+f[2]+'"></i><span>'+esc(X(f[0],f[1]))+'</span></button>'}).join('')+'</div>');
  var car=tools.querySelector('.fcar'),on=car.querySelector('.fci.on');if(on)car.scrollLeft=on.offsetLeft-car.clientWidth/2+on.clientWidth/2};
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=207').catch(function(){})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=209').catch(function(){})}catch(e){}
   }).catch(function(){});
   /* one-time hard refresh if an old SW is controlling a stale shell */
   try{
@@ -5876,7 +5879,7 @@ function stkFrom(t){t=String(t||'').trim();var m=/^\[\[stk:(\w+)(:a)?\]\]$/.exec
 stkSend=function(i){var s=STK[i],inp=document.getElementById('mi');if(!s||!inp)return;inp.value='[[stk:'+s[0]+(stkT?':a':'')+']]';stkO=0;sm()};
 var _rchS=rch;rch=function(){_rchS();[].forEach.call(document.querySelectorAll('#chat .msgs .m'),function(el){var h=stkFrom(el.textContent);if(h)el.innerHTML=h})};
 var _rdS=rd;rd=function(){_rdS();[].forEach.call(document.querySelectorAll('#s-direct .row .meta small'),function(el){if(stkFrom(el.textContent))el.textContent='🙂 '+X('Sticker','استیکر')})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 try{rd();rf()}catch(e){}
 })();
 </script>
@@ -5900,7 +5903,7 @@ window.rwgDmFind=function(q){clearTimeout(tmr);q=(q||'').trim().replace(/^@/,'')
   var list=(r.data||[]).filter(function(x){return /^[A-Za-z0-9_.]{1,20}$/.test(x.username)&&!BL[x.username]&&(!ME.minor||FOL[x.username])});
   list.forEach(function(x){if(!U[x.username])U[x.username]={c:'#8E5BD8',bio:''};U[x.username].id=x.id});
   box.innerHTML=list.length?list.map(function(x){return row(x.username)}).join(''):'<div class="note">'+X('No one found.','کسی پیدا نشد.')+'</div>'})},250)};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -5955,7 +5958,7 @@ window.rwgDmDelAll=function(){var c=CH[chatOpen];if(!c)return;
 window.__rwgDmDelAllGo=function(c){if(!c)return;
  rwgHideDm(c.m.filter(function(m){return m[5]&&safeId(m[5])}).map(function(m){return m[5]}));
  CH.splice(chatOpen,1);chatOpen=null;closeC();document.getElementById('chat').hidden=true;try{rd()}catch(e){}toast(X('Conversation deleted','گفتگو حذف شد'))};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -6072,7 +6075,7 @@ rch=function(){var c=CH[chatOpen],e=document.getElementById('chat');if(!c||!e)re
  +'<div class="chatin dmcomp"><button class="dmic stkb" onclick="stkToggle()" aria-label="Stickers">'+ICO.smile+'</button><input id="mi" autocomplete="off" placeholder="'+X('Type a message…','پیام بنویس…')+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();sm()}"><button class="dmsend" onclick="sm()" aria-label="Send">'+ICO.send+'</button></div>';
  var ms=e.querySelector('.msgs');ms.scrollTop=ms.scrollHeight;try{stkR()}catch(x){}};
 var _smT=sm;sm=function(){var c=CH[chatOpen],n=c?c.m.length:0;_smT();var c2=CH[chatOpen];if(c2&&c2.m.length>n){var m=c2.m[c2.m.length-1];if(!m[8]){m[8]=new Date().toISOString();try{rch();rd()}catch(e){}}}};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 try{rn();rd()}catch(e){}
 })();
 </script>
@@ -6119,7 +6122,7 @@ I.camoff=P2+'<path d="M3 3l18 18"/><path d="M7.5 6H13a3 3 0 0 1 3 3v3.5M16 15v0a
 I.flip=P2+'<path d="M4 8a8 8 0 0 1 14-3l2 2"/><path d="M20 3v4h-4"/><path d="M20 16a8 8 0 0 1-14 3l-2-2"/><path d="M4 21v-4h4"/></svg>';
 I.sparkle=P2+'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
 var _edS=edR;edR=function(){_edS();var ed=document.getElementById('ed');if(ed)ed.classList.toggle('ed-story',typeof D!=='undefined'&&!!D&&D.mode==='story')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -6146,7 +6149,7 @@ var P2='<svg class="ic" viewBox="0 0 24 24">',I=window.RWG_ICO||(window.RWG_ICO=
 I.rec=P2+'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>';
 I.stop=P2+'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';
 I.chat=P2+'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>';
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -6217,7 +6220,7 @@ pa=function(i){var f=i.files&&i.files[0];gth();if(!f){editProfile();return}
     var old=ME.av;ME.av=url;if(old&&String(old).indexOf(PFX)===0)RSB.storage.from('post-media').remove([decodeURIComponent(old.slice(PFX.length))]);
     toast(X('Profile photo saved','عکس پروفایل ذخیره شد'));editProfile();try{rf();rp()}catch(e){}})})
  }).catch(function(e){toast(X('Could not save the photo: ','عکس ذخیره نشد: ')+(e.message||e));editProfile()})};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 try{rp()}catch(e){}
 })();
 </script>
@@ -6270,7 +6273,7 @@ function crop(file){
   ap()};
  im.src=url}
 pa=function(i){var f=i.files&&i.files[0];gth();if(!f){editProfile();return}crop(f)};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <style>
@@ -6295,7 +6298,7 @@ var _rc=rc;rc=function(){_rc();var p=gp(cur);if(!p)return;[].forEach.call(docume
 var _sh=window.sHdr;window.sHdr=function(i,u){if(_sh)_sh(i,u);var nm=document.querySelector('#story .who b');if(nm&&u!==ME.u&&!document.querySelector('#story .who .fchip'))nm.insertAdjacentHTML('afterend',chip(u))};
 /* chat header */
 var _rch=rch;rch=function(){_rch();var c=CH[chatOpen],b=document.querySelector('#chat .dmtt b');if(c&&b&&!document.querySelector('#chat .dmtt .fchip'))b.insertAdjacentHTML('afterend',chip(c.n))};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <script>
@@ -6470,7 +6473,7 @@ window.rwgBeautyDraw=function(g,v,c,P){
 var _f=window.rlFilterSheet;
 window.rlFilterSheet=function(){_f();var l=document.querySelector('#sheet .clist');if(!l)return;
  l.insertAdjacentHTML('afterbegin','<div style="margin:2px 4px 12px"><b>✨ '+X('Beauty (smooth skin)','زیبایی (پوست نرم)')+'</b><input type="range" min="0" max="100" step="5" value="'+Math.round((window.__rwgBt||0)*100)+'" style="width:100%;margin-top:8px" oninput="rlBeauty(this.value/100)"><div class="note" style="text-align:start">'+X('Only the face is softened. Eyes and lips stay sharp. Needs a phone that can run it smoothly.','فقط صورت نرم می‌شود. چشم و لب تیز می‌مانند. به گوشی‌ای نیاز دارد که روان اجرایش کند.')+'</div></div>')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 <script>
@@ -6547,7 +6550,7 @@ var _f=window.rlFilterSheet;
 window.rlFilterSheet=function(){_f();var l=document.querySelector('#sheet .clist');if(!l||l.querySelector('.arrow'))return;
  var cur=window.__rwgAr||'';
  l.insertAdjacentHTML('afterbegin','<div class="arrow" style="margin:2px 4px 12px"><b>🎭 '+X('Face effects','افکت صورت')+'</b><div style="display:flex;gap:8px;overflow-x:auto;padding:8px 2px">'+EF.map(function(e){return '<button class="arb" data-id="'+e[0]+'" onclick="rlArPick(\''+e[0]+'\')" style="flex:none;width:64px;padding:8px 0;border-radius:14px;background:#F6F4FC;text-align:center;font-size:11px;font-weight:700;outline:'+(cur===e[0]?'3px solid #8E5BD8':'none')+'"><div style="font-size:26px;line-height:1.2">'+e[1]+'</div>'+e[2]+'</button>'}).join('')+'</div></div>')};
-var v=document.getElementById('rwgver');if(v)v.textContent='v207';
+var v=document.getElementById('rwgver');if(v)v.textContent='v209';
 })();
 </script>
 
@@ -7733,7 +7736,7 @@ window.ysMenu = function(){ window.crHub({biz:false}); };
 
 try{
   var v=document.getElementById('rwgver');
-  if(v) v.textContent='v207';
+  if(v) v.textContent='v209';
 }catch(e){}
 })();
 </script>
@@ -7862,7 +7865,7 @@ window.rwgHydrateTmp = function(){
   }
 })();
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 <style>
@@ -8241,7 +8244,7 @@ window.ysMenu = function(){ window.rwgHomeLive(); };
 try{ rebuildHomeTop(); }catch(e){}
 try{
   var v=document.getElementById('rwgver');
-  if(v) v.textContent='v207';
+  if(v) v.textContent='v209';
 }catch(e){}
 })();
 </script>
@@ -9333,7 +9336,7 @@ function wrapEdPost(){
 }
 wrapEdPost();setTimeout(wrapEdPost,800);
 
-try{var v=document.getElementById('rwgver');if(v)v.textContent='v207'}catch(e){}
+try{var v=document.getElementById('rwgver');if(v)v.textContent='v209'}catch(e){}
 })();
 </script>
 
@@ -9553,7 +9556,7 @@ if(typeof _del49==='function'){
   saveTmp(all);
 })();
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -9951,7 +9954,7 @@ if(typeof _rlClose==='function'){
   };
 }
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10040,7 +10043,7 @@ document.addEventListener('click', function(ev){
   }
 }, true);
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10103,7 +10106,7 @@ window.rlPanel = function(){
   }catch(e){}
   return r;
 };
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10268,7 +10271,7 @@ window.RWG_FACE_FILTERS = [
   {id:'vivid', name:'Vivid', css:'saturate(1.35) contrast(1.08)'}
 ];
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10459,7 +10462,7 @@ if(typeof _vote2==='function'){
   };
 }
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10546,7 +10549,7 @@ if(_lp && !_lp.__dedupe){
 }
 
 setTimeout(function(){ try{ rwgDedupeP(); fixProfileStat(); rwgEnsureWelcomeDm(); rwgFixFeedPlaces(); }catch(e){} }, 1500);
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -10873,6 +10876,7 @@ function loadPages(){
   }catch(e){ return []; }
 }
 function savePages(a){
+  try{ a=window.rwgBizProtectList?rwgBizProtectList(a||[]):(a||[]); }catch(e){}
   try{ localStorage.setItem('rwg_biz_pages', JSON.stringify((a||[]).slice(0,40))); }catch(e){}
   /* MANDATORY cloud backup: local first, then server (immediate + debounced retry) */
   function doBak(){
@@ -10899,6 +10903,74 @@ function savePages(a){
 }
 window.loadPages=loadPages; window.savePages=savePages;
 
+
+/* === RWG business protection: never let empty shells replace real shops === */
+window.rwgBizPageScore=function(p){
+  if(!p) return 0;
+  var s=0;
+  try{
+    s+=(p.posts&&p.posts.length||0)*12;
+    s+=(p.products&&p.products.length||0)*6;
+    s+=(p.showcase&&p.showcase.length||0)*6;
+    if(p.logo&&String(p.logo).length>12) s+=30;
+    if(p.desc&&String(p.desc).length>5) s+=5;
+    if(p.phone) s+=2;
+    if(p.city) s+=1;
+    var n=String(p.name||'').trim().toLowerCase();
+    var me=String((ME&&ME.u)||'').trim().toLowerCase();
+    if(n && n!=='business' && n!=='store' && n.indexOf('user_')!==0 && n!==me) s+=25;
+  }catch(e){}
+  return s;
+};
+window.rwgBizIsEmptyShell=function(p){
+  if(!p) return true;
+  return window.rwgBizPageScore(p)<8;
+};
+window.rwgBizProtectList=function(list){
+  list=(list||[]).filter(Boolean);
+  var me=String((ME&&ME.u)||'').trim().toLowerCase();
+  /* keep richest page per id */
+  var byId={};
+  list.forEach(function(p){
+    if(!p||!p.id) return;
+    var id=String(p.id);
+    if(!byId[id] || window.rwgBizPageScore(p)>window.rwgBizPageScore(byId[id])) byId[id]=p;
+  });
+  var out=Object.keys(byId).map(function(k){ return byId[k]; });
+  /* also keep pages without id */
+  list.forEach(function(p){ if(p && !p.id) out.push(p); });
+  /* drop empty shells named like username / user_ / Business when any rich page exists */
+  var hasRich=out.some(function(p){ return window.rwgBizPageScore(p)>=15; });
+  if(hasRich){
+    out=out.filter(function(p){
+      if(window.rwgBizPageScore(p)>=8) return true;
+      var n=String(p.name||'').trim().toLowerCase();
+      if(!n || n===me || n==='business' || n==='store' || n.indexOf('user_')===0) return false;
+      return true;
+    });
+  }
+  /* pin richest shop for this user */
+  try{
+    var rich=out.slice().sort(function(a,b){ return window.rwgBizPageScore(b)-window.rwgBizPageScore(a); })[0];
+    if(rich && window.rwgBizPageScore(rich)>=15){
+      var key='rwg_biz_pin_'+(SBU&&SBU.id?SBU.id:(ME&&ME.u)||'x');
+      localStorage.setItem(key, JSON.stringify(rich));
+      localStorage.setItem('rwg_biz_pin_name', String(rich.name||''));
+    }
+  }catch(e){}
+  return out;
+};
+window.rwgBizRestorePin=function(){
+  try{
+    var key='rwg_biz_pin_'+(SBU&&SBU.id?SBU.id:(ME&&ME.u)||'x');
+    var raw=localStorage.getItem(key);
+    if(!raw) return null;
+    var p=JSON.parse(raw);
+    if(p && window.rwgBizPageScore(p)>=15) return p;
+  }catch(e){}
+  return null;
+};
+
 window.rwgBizCloudBackup=async function(list){
   try{
     if(!window.RSB) return false;
@@ -10921,7 +10993,9 @@ window.rwgBizCloudBackup=async function(list){
     });
     /* claim ownership on every page we save */
     mine.forEach(function(p){ if(p && me) p.u=me; });
-    var doc={pages:mine, _v:4, savedAt:Date.now(), username:me, count:mine.length};
+    try{ mine=window.rwgBizProtectList?rwgBizProtectList(mine):mine; }catch(e){}
+    mine.sort(function(a,b){ return (window.rwgBizPageScore?rwgBizPageScore(b):0)-(window.rwgBizPageScore?rwgBizPageScore(a):0); });
+    var doc={pages:mine, _v:5, savedAt:Date.now(), username:me, count:mine.length};
     var primary=mine[0]||{};
     var row={
       owner_id: uid,
@@ -11160,6 +11234,25 @@ window.rwgBizCloudRestore=async function(){
         });
       }
     }catch(e){}
+    try{
+      local=window.rwgBizProtectList?rwgBizProtectList(local):local;
+      /* if after cloud we only have empty shells, revive pinned MYZO */
+      var best=local.slice().sort(function(a,b){ return (rwgBizPageScore(b)-rwgBizPageScore(a)); })[0];
+      if(!best || rwgBizPageScore(best)<15){
+        var pin=typeof rwgBizRestorePin==='function'?rwgBizRestorePin():null;
+        if(pin){
+          var exists=local.some(function(p){ return p && pin.id && String(p.id)===String(pin.id); });
+          if(!exists){ local.unshift(pin); added++; }
+          else {
+            for(var pi=0;pi<local.length;pi++){
+              if(local[pi]&&pin.id&&String(local[pi].id)===String(pin.id) && rwgBizPageScore(pin)>rwgBizPageScore(local[pi])){
+                local[pi]=Object.assign({}, local[pi], pin);
+              }
+            }
+          }
+        }
+      }
+    }catch(e){ console.warn('protect after restore', e); }
     try{ localStorage.setItem('rwg_biz_pages', JSON.stringify(local.slice(0,40))); }catch(e){}
     try{ if(typeof rp==='function') rp(); }catch(e){}
     try{ if(typeof rwgBizTabRender==='function') rwgBizTabRender(); }catch(e){}
@@ -13204,7 +13297,7 @@ window.rb=function(){
   e.innerHTML=live+cta+chipH+(rows||'<div class="bz-empty">'+X('No pages yet. Create your business page.','هنوز صفحه‌ای نیست. صفحه کسب‌وکارت را بساز.')+'</div>');
 };
 
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -13499,7 +13592,7 @@ if(_cm && !_cm.__g66){
 }
 
 setTimeout(function(){ try{ hydrateGroups(); if(typeof rd==='function') rd(); }catch(e){} }, 500);
-try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -13873,6 +13966,16 @@ setTimeout(polishConfirm, 0);
   function rwgBizTabRender(){
     try{ rwgGrantMyVerified(); }catch(e){}
     try{ if(window.bizClaimLocalPages) bizClaimLocalPages(); }catch(e){}
+    try{
+      if(!window.__rwgBizRestoredOnce && window.RSB && typeof rwgBizCloudRestore==='function'){
+        window.__rwgBizRestoredOnce=1;
+        setTimeout(function(){
+          rwgBizCloudRestore().then(function(){
+            try{ if(typeof rwgBizTabRender==='function') rwgBizTabRender(); }catch(e){}
+          }).catch(function(){});
+        }, 50);
+      }
+    }catch(e){}
     var e=document.getElementById('s-business'); if(!e) return;
     var pages=pagesNow();
     window.__bzCat=window.__bzCat||'all';
@@ -13973,7 +14076,7 @@ setTimeout(polishConfirm, 0);
       return r;
     };
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(err){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(err){}
   // backup current local pages once after load
   try{
     setTimeout(function(){
@@ -14158,7 +14261,7 @@ setTimeout(polishConfirm, 0);
     };
     window.chatMenu.__v161 = 1;
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14356,7 +14459,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14439,12 +14542,12 @@ window.rwgTogglePw=function(id,btn){
     try{ if(typeof loadFollowRequests==='function') Promise.resolve(loadFollowRequests()).then(paintRqEntry); else paintRqEntry(); }catch(e){}
   }, 800);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 <script>
 (function(){
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
   /* force refresh requests on open */
   var _or=window.openReqs;
   if(typeof _or==='function' && !_or.__v166){
@@ -14457,7 +14560,7 @@ window.rwgTogglePw=function(id,btn){
 </script>
 <script>
 (function(){
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14521,7 +14624,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14597,7 +14700,7 @@ window.rwgTogglePw=function(id,btn){
     }catch(e){}
   }, 1500);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14729,7 +14832,7 @@ window.rwgTogglePw=function(id,btn){
     }
   }catch(e){}
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14798,7 +14901,7 @@ window.rwgTogglePw=function(id,btn){
     window.authDone.__terms171 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -14883,7 +14986,7 @@ window.rwgTogglePw=function(id,btn){
     window.authDone.__v172 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
   try{ if(typeof rf==='function') rf(); }catch(e){}
 })();
 </script>
@@ -14963,7 +15066,7 @@ window.rwgTogglePw=function(id,btn){
   }catch(e){}
 
   try{ if(typeof rf==='function') rf(); if(typeof rx==='function') rx(); if(typeof rp==='function') rp(); }catch(e){}
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15033,7 +15136,7 @@ window.rwgTogglePw=function(id,btn){
     window.tab.__v174 = 1;
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15134,7 +15237,7 @@ window.rwgTogglePw=function(id,btn){
     };
   }
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15164,7 +15267,7 @@ window.rwgTogglePw=function(id,btn){
       return r;
     };
   }
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15230,7 +15333,7 @@ window.rwgTogglePw=function(id,btn){
   try{ if(typeof rf==='function') rf(); }catch(e){}
   try{ if(typeof rx==='function') rx(); }catch(e){}
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15247,7 +15350,7 @@ window.rwgTogglePw=function(id,btn){
   setTimeout(function(){
     try{ if(typeof rp==='function') rp(); if(typeof fixProfileStat==='function') fixProfileStat(); }catch(e){}
   }, 2800);
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15299,7 +15402,7 @@ window.rwgTogglePw=function(id,btn){
       window.tab.__shop181=1;
     }
   }catch(e){}
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15380,7 +15483,7 @@ window.rwgTogglePw=function(id,btn){
   setTimeout(forceData, 400);
   setTimeout(forceData, 2200);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15537,7 +15640,7 @@ window.rwgTogglePw=function(id,btn){
   enhanceRch();
   setTimeout(enhanceRch, 500);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15566,7 +15669,7 @@ window.rwgTogglePw=function(id,btn){
       window.load.__gate185=1;
     }
   }catch(e){}
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15771,7 +15874,7 @@ window.rwgTogglePw=function(id,btn){
   /* also after session hydrate */
   setTimeout(function(){ try{ if(window.SBU||window.ME) rwgWelcomeDM(); }catch(e){} }, 3500);
 
-  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v207'; }catch(e){}
+  try{ var v=document.getElementById('rwgver'); if(v) v.textContent='v209'; }catch(e){}
 })();
 </script>
 
@@ -15791,42 +15894,87 @@ window.rwgTogglePw=function(id,btn){
 
 <script>
 (function(){
-  /* v200 — soft OAuth return: do not double-exchange code */
+  /* v209 — reliable OAuth return for Google/GitHub + Add account */
   async function rwgFinishOAuthReturn(){
     try{
       if(!window.RSB) return;
       if(window.__rwgOAuthDone) return;
-      var q=location.search||'';
-      var h=location.hash||'';
-      if(q.indexOf('code=')<0 && h.indexOf('access_token')<0 && h.indexOf('code=')<0) return;
-      window.__rwgOAuthDone=1;
-      toast(typeof X==='function'?X('Finishing sign-in…','در حال تکمیل ورود…'):'Finishing…');
-      /* let supabase detectSessionInUrl work first */
-      await new Promise(function(r){ setTimeout(r, 400); });
-      var g=await RSB.auth.getSession();
-      var sess=g&&g.data&&g.data.session;
-      if(!sess && RSB.auth.exchangeCodeForSession && q.indexOf('code=')>=0){
+      var q = location.search || '';
+      var h = location.hash || '';
+      var params = new URLSearchParams(q.charAt(0)==='?'?q.slice(1):q);
+      if(h && h.indexOf('=')>=0){
         try{
-          var r=await RSB.auth.exchangeCodeForSession(window.location.href);
-          if(r&&r.data&&r.data.session) sess=r.data.session;
-        }catch(e){ console.warn('exchange', e); }
-      }
-      if(sess){
-        try{ if(typeof load==='function') await load(sess); }catch(e){ console.warn(e); }
-        try{ if(typeof authDone==='function' && window.SBU) authDone(); }catch(e){}
-        try{
-          history.replaceState({},'', location.pathname + (location.hash||'').split('?')[0]);
+          var hp = new URLSearchParams(h.replace(/^#/,'').replace(/^?/,''));
+          hp.forEach(function(v,k){ if(!params.has(k)) params.set(k,v); });
         }catch(e){}
       }
-    }catch(e){ console.warn('oauth return', e); }
+      var code = params.get('code');
+      var err = params.get('error');
+      var errDesc = params.get('error_description');
+      if(err){
+        window.__rwgOAuthDone = 1;
+        toast(typeof X==='function'?X('Sign-in cancelled or failed','ورود لغو شد یا ناموفق بود'):(errDesc||err));
+        return;
+      }
+      if(!code && h.indexOf('access_token')<0) return;
+      window.__rwgOAuthDone = 1;
+      toast(typeof X==='function'?X('Finishing sign-in…','در حال تکمیل ورود…'):'Finishing…');
+
+      var sess = null;
+      /* Prefer explicit code exchange (PKCE) */
+      if(code && RSB.auth.exchangeCodeForSession){
+        try{
+          var ex = await RSB.auth.exchangeCodeForSession(code);
+          if(ex && ex.error) console.warn('[RWG] exchange', ex.error);
+          if(ex && ex.data && ex.data.session) sess = ex.data.session;
+        }catch(e){ console.warn('[RWG] exchange throw', e); }
+      }
+      if(!sess){
+        try{
+          var g = await RSB.auth.getSession();
+          sess = g && g.data && g.data.session;
+        }catch(e){}
+      }
+      if(!sess){
+        /* one more wait for detectSessionInUrl */
+        await new Promise(function(r){ setTimeout(r, 500); });
+        try{
+          var g2 = await RSB.auth.getSession();
+          sess = g2 && g2.data && g2.data.session;
+        }catch(e){}
+      }
+
+      if(sess){
+        try{ localStorage.removeItem('rwg_adding'); }catch(e){}
+        try{ if(typeof put==='function') put(sess); }catch(e){}
+        try{ if(typeof load==='function') await load(sess); }catch(e){ console.warn('[RWG] load after oauth', e); }
+        /* hide auth if we have session, even if profile still settling */
+        try{
+          if(window.SBU){ if(typeof authDone==='function') authDone(); }
+          else {
+            var ae = document.getElementById('auth');
+            if(ae) ae.hidden = true;
+          }
+        }catch(e){}
+        try{
+          var clean = location.pathname + (location.search||'').replace(/[?&](code|state|error|error_description)=[^&]*/g,'').replace(/\?&/,'?').replace(/\?$/,'');
+          history.replaceState({}, '', clean || location.pathname);
+        }catch(e){}
+      } else {
+        toast(typeof X==='function'?X('Could not complete Google/GitHub sign-in. Try password or retry.','ورود گوگل/گیت‌هاب کامل نشد. با رمز امتحان کن یا دوباره بزن.'):'OAuth failed');
+      }
+    }catch(e){
+      console.warn('oauth return', e);
+    }
   }
-  setTimeout(rwgFinishOAuthReturn, 300);
+  setTimeout(rwgFinishOAuthReturn, 200);
+  setTimeout(rwgFinishOAuthReturn, 900);
 })();
 </script>
 
 <script>
 (function(){
-  var VER='v207';
+  var VER='v209';
   function stamp(){
     try{
       var v=document.getElementById('rwgver');
