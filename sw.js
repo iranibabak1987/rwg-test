@@ -1,5 +1,5 @@
-/* RWG service worker v262 — network-first for HTML */
-const RWG_SW_VERSION = 'v262';
+/* RWG service worker v263 — network-first for HTML */
+const RWG_SW_VERSION = 'v263';
 const SHELL = 'rwg-shell-' + RWG_SW_VERSION;
 
 self.addEventListener('install', function(event) {
@@ -23,30 +23,11 @@ self.addEventListener('fetch', function(event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-
   var path = url.pathname || '';
-  var isHTML = req.mode === 'navigate' ||
-    /app\.html$/i.test(path) ||
-    /index\.html$/i.test(path) ||
-    path.endsWith('/') ||
-    (req.headers.get('accept') || '').indexOf('text/html') >= 0;
-
+  var isHTML = req.mode === 'navigate' || /app\.html$/i.test(path) || /index\.html$/i.test(path) || path.endsWith('/') || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   if (isHTML || /sw\.js$/i.test(path)) {
-    event.respondWith(
-      fetch(new Request(req.url, { cache: 'no-store' })).then(function(res) {
-        return res;
-      }).catch(function() {
-        return caches.match(req);
-      })
-    );
+    event.respondWith(fetch(new Request(req.url, { cache: 'no-store' })).then(function(res){ return res; }).catch(function(){ return caches.match(req); }));
     return;
   }
-
-  event.respondWith(
-    fetch(req).then(function(res) {
-      var copy = res.clone();
-      caches.open(SHELL).then(function(c){ try{ c.put(req, copy); }catch(e){} });
-      return res;
-    }).catch(function(){ return caches.match(req); })
-  );
+  event.respondWith(fetch(req).then(function(res){ var copy = res.clone(); caches.open(SHELL).then(function(c){ try{ c.put(req, copy); }catch(e){} }); return res; }).catch(function(){ return caches.match(req); }));
 });
